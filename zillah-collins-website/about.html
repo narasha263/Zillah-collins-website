@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover Zillah Collins, a photographer and creative professional working across visual storytelling, digital marketing, content creation and brand development.">
+
+    <meta name="theme-color" content="#193c5b">
+
+    <title>About Zillah Collins | Creative & Digital Solutions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+
+        /* ABOUT PAGE */
+
+        .about-hero {
+            position: relative;
+            min-height: 440px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(10,30,49,.92), rgba(16,47,80,.65)),
+                url('assets/zillah-photography-hero.jpeg') center/cover no-repeat;
+            border-bottom: 1px solid rgba(198,161,91,.2);
+        }
+
+        .about-hero-content {
+            max-width: 820px;
+            padding: 85px 0;
+        }
+
+        .about-hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(40px, 6vw, 68px);
+            font-weight: 500;
+            line-height: 1.15;
+            margin: 18px 0;
+            color: var(--white);
+        }
+
+        .about-hero h1 em {
+            color: var(--gold-light);
+        }
+
+        .about-hero p {
+            max-width: 650px;
+            color: var(--grey-light);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* ABOUT INTRO */
+
+        .about-profile {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .about-image-wrap {
+            position: relative;
+        }
+
+        .about-image-wrap::after {
+            content: "";
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            right: -18px;
+            bottom: -18px;
+            border: 1px solid rgba(198,161,91,.55);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .about-main-image {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 490px;
+            object-fit: cover;
+            background: #294d6b;
+            border: 1px solid rgba(198,161,91,.25);
+        }
+
+        .about-profile-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-profile-content h2 {
+            color: var(--white);
+            font-family: var(--serif);
+            font-size: clamp(32px, 4vw, 46px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .about-profile-content h2 em {
+            color: var(--gold-light);
+        }
+
+        .about-lead {
+            color: #e8edf2;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .about-profile-content p {
+            color: var(--grey-light);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 25px;
+        }
+
+        .about-tags span {
+            display: inline-block;
+            padding: 9px 13px;
+            background: linear-gradient(145deg,#365a77,#294d6b);
+            border: 1px solid rgba(198,161,91,.2);
+            color: var(--grey-light);
+            font-size: 10px;
+            border-radius: 3px;
+        }
+
+        /* PHILOSOPHY */
+
+        .about-philosophy {
+            background: linear-gradient(145deg,#0b2239,#193c5b);
+            border-top: 1px solid rgba(198,161,91,.18);
+            border-bottom: 1px solid rgba(198,161,91,.18);
+        }
+
+        .about-section-heading {
+            max-width: 760px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .about-section-heading h2 {
+            color: var(--white);
+            font-family: var(--serif);
+            font-size: clamp(30px,4vw,46px);
+            line-height: 1.2;
+            margin: 14px 0;
+        }
+
+        .about-section-heading h2 em {
+            color: var(--gold-light);
+        }
+
+        .about-section-heading p {
+            color: var(--grey-light);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .about-principles {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 20px;
+        }
+
+        .about-principle {
+            position: relative;
+            padding: 32px 27px;
+            background: linear-gradient(145deg,#36536c,#203f5b);
+            border: 1px solid rgba(198,161,91,.24);
+            transition: transform .3s ease, border-color .3s ease;
+        }
+
+        .about-principle:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-light);
+        }
+
+        .about-principle-number {
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .about-principle h3 {
+            color: var(--white);
+            font-family: var(--serif);
+            font-size: 23px;
+            margin: 17px 0 12px;
+        }
+
+        .about-principle p {
+            color: var(--grey-light);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* VISION */
+
+        .about-vision {
+            position: relative;
+            text-align: center;
+            padding: 100px 20px;
+            background:
+                linear-gradient(rgba(10,30,49,.88),rgba(16,47,80,.94)),
+                url('assets/kwetu-place1.jpeg') center/cover no-repeat;
+            border-bottom: 1px solid rgba(198,161,91,.2);
+        }
+
+        .about-vision h2 {
+            max-width: 850px;
+            margin: 18px auto;
+            color: var(--white);
+            font-family: var(--serif);
+            font-size: clamp(35px,5vw,55px);
+            line-height: 1.2;
+        }
+
+        .about-vision h2 em {
+            color: var(--gold-light);
+        }
+
+        .about-vision p {
+            max-width: 680px;
+            margin: auto;
+            color: var(--grey-light);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* CONTACT */
+
+        .about-contact {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 35px;
+            background: linear-gradient(145deg,#36536c,#203f5b);
+            border: 1px solid rgba(198,161,91,.35);
+        }
+
+        .about-contact h3 {
+            color: var(--white);
+            font-family: var(--serif);
+            font-size: 25px;
+        }
+
+        .about-contact p {
+            color: var(--grey-light);
+            font-size: 12px;
+            margin-top: 8px;
+            line-height: 1.8;
+        }
+
+        .about-contact .btn {
+            flex-shrink: 0;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:900px) {
+
+            .about-profile {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+            }
+
+            .about-main-image {
+                height: 430px;
+            }
+
+            .about-principles {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+        }
+
+        @media(max-width:650px) {
+
+            .about-hero {
+                min-height: 380px;
+                background-position: center;
+            }
+
+            .about-hero-content {
+                padding: 65px 0;
+            }
+
+            .about-hero h1 {
+                font-size: clamp(36px,9vw,48px);
+            }
+
+            .about-hero p {
+                font-size: 13px;
+            }
+
+            .about-profile {
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+
+            .about-image-wrap {
+                margin-right: 12px;
+                margin-bottom: 12px;
+            }
+
+            .about-main-image {
+                height: 350px;
+            }
+
+            .about-profile-content h2 {
+                font-size: 35px;
+            }
+
+            .about-lead {
+                font-size: 14px;
+            }
+
+            .about-principles {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .about-principle {
+                padding: 27px 23px;
+            }
+
+            .about-vision {
+                padding: 75px 15px;
+            }
+
+            .about-vision h2 {
+                font-size: 36px;
+            }
+
+            .about-contact {
+                display: block;
+                padding: 27px 22px;
+            }
+
+            .about-contact h3 {
+                font-size: 23px;
+            }
+
+            .about-contact .btn {
+                display: inline-block;
+                margin-top: 20px;
+                text-align: center;
+            }
+
+        }
+
+        @media(max-width:380px) {
+
+            .about-main-image {
+                height: 290px;
+            }
+
+            .about-tags span {
+                font-size: 9px;
+                padding: 8px 10px;
+            }
+
+            .about-principle h3 {
+                font-size: 21px;
+            }
+
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .about-principle {
+                transition: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- HEADER -->
+
+<header class="site-header">
+    <div class="wrap nav">
+
+        <a class="brand" href="index.html">
+            <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+
+            <span>
+                <strong>Zillah Collins</strong>
+                <small>Creative &amp; Digital Solutions</small>
+            </span>
+        </a>
+
+        <button
+            class="menu"
+            id="menu-toggle"
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="primary-navigation">
+            <a href="index.html">Home</a>
+            <a class="active" href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="kwetu-place.html">Kwetu Place</a>
+            <a href="clients.html">Clients</a>
+            <a href="our-brands.html">Our Brands</a>
+            <a href="our-work.html">Our Work</a>
+            <a class="nav-cta" href="#contact">Start a Project ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+<main id="main-content">
+
+    <!-- HERO -->
+
+    <section class="about-hero">
+        <div class="wrap">
+            <div class="about-hero-content">
+
+                <div class="eyebrow">GET TO KNOW ME / ABOUT</div>
+
+                <h1>Creativity with a <em>purpose.</em></h1>
+
+                <p>
+                    Behind every creative project is a story, a vision and
+                    a desire to make something meaningful. Discover the
+                    person and approach behind Zillah Collins Creative
+                    &amp; Digital Solutions.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ABOUT ZILLAH -->
+
+    <section class="section-pad">
+        <div class="wrap">
+
+            <div class="about-profile">
+
+                <div class="about-image-wrap">
+                    <img
+                        src="assets/main.png"
+                        class="about-main-image"
+                        alt="Zillah Collins creative work"
+                        loading="lazy">
+                </div>
+
+                <div class="about-profile-content">
+
+                    <div class="eyebrow">01 / WHO I AM</div>
+
+                    <h2>Meet <em>Zillah Collins.</em></h2>
+
+                    <div class="gold-line"></div>
+
+                    <p class="about-lead">
+                        A photographer and creative professional with
+                        a passion for visual storytelling, content
+                        creation, digital marketing and brand development.
+                    </p>
+
+                    <p>
+                        My work brings together creative production and
+                        business-focused digital solutions. I enjoy
+                        helping businesses shape how they present
+                        themselves, communicate their value and connect
+                        with the people they serve.
+                    </p>
+
+                    <p>
+                        Through photography, videography, design,
+                        marketing and digital support, I work with
+                        different businesses and brand environments
+                        to bring ideas to life.
+                    </p>
+
+                    <div class="about-tags">
+                        <span>Photography</span>
+                        <span>Creative Direction</span>
+                        <span>Digital Marketing</span>
+                        <span>Brand Development</span>
+                        <span>Content Creation</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CREATIVE PHILOSOPHY -->
+
+    <section class="about-philosophy section-pad">
+        <div class="wrap">
+
+            <div class="about-section-heading">
+
+                <div class="eyebrow">02 / MY APPROACH</div>
+
+                <h2>Creative thinking. <em>Business impact.</em></h2>
+
+                <p>
+                    Creativity should do more than look good. It should
+                    communicate clearly, build recognition and help
+                    businesses connect with their audiences.
+                </p>
+
+            </div>
+
+            <div class="about-principles">
+
+                <article class="about-principle">
+                    <span class="about-principle-number">01 / UNDERSTAND</span>
+
+                    <h3>Start with purpose</h3>
+
+                    <p>
+                        Every project begins with understanding the
+                        business, its audience, objectives and the
+                        message it wants to communicate.
+                    </p>
+                </article>
+
+                <article class="about-principle">
+                    <span class="about-principle-number">02 / CREATE</span>
+
+                    <h3>Make it meaningful</h3>
+
+                    <p>
+                        I bring ideas to life through photography,
+                        visual content, design and creative solutions
+                        that express a brand's identity.
+                    </p>
+                </article>
+
+                <article class="about-principle">
+                    <span class="about-principle-number">03 / CONNECT</span>
+
+                    <h3>Build recognition</h3>
+
+                    <p>
+                        The goal is to help businesses communicate
+                        consistently, strengthen their presence and
+                        create meaningful connections.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- VISION -->
+
+    <section class="about-vision">
+
+        <div class="wrap">
+
+            <div class="eyebrow">03 / THE VISION</div>
+
+            <h2>Every brand has a story worth <em>telling.</em></h2>
+
+            <p>
+                My vision is to bring creative ideas and business
+                objectives together through thoughtful visuals,
+                purposeful communication and digital experiences
+                that leave a lasting impression.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORKING TOGETHER -->
+
+    <section class="section-pad">
+        <div class="wrap">
+
+            <div class="about-section-heading">
+
+                <div class="eyebrow">04 / LET'S CREATE</div>
+
+                <h2>Good ideas deserve <em>great execution.</em></h2>
+
+                <p>
+                    Whether you are building a new brand, growing an
+                    existing business or looking for professional
+                    creative support, let's start a conversation.
+                </p>
+
+            </div>
+
+            <div class="about-contact" id="contact">
+
+                <div>
+                    <h3>Have a project in mind?</h3>
+
+                    <p>
+                        Let's discuss your next photography, branding,
+                        marketing or digital project.
+                    </p>
+                </div>
+
+                <a
+                    class="btn"
+                    href="https://wa.me/254798374734?text=Hello%20Zillah%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    LET'S TALK ON WHATSAPP ↗
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="wrap">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <a class="brand footer-brand" href="index.html">
+
+                    <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+
+                    <span>
+                        <strong>Zillah Collins</strong>
+                        <small>Creative &amp; Digital Solutions</small>
+                    </span>
+
+                </a>
+
+                <p class="footer-desc">
+                    Creative production, digital marketing, brand
+                    development and business solutions — bringing
+                    ideas together to help businesses build meaningful
+                    brand experiences.
+                </p>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h4>Explore</h4>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="kwetu-place.html">Kwetu Place</a>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h4>Portfolio</h4>
+
+                <a href="clients.html">Clients</a>
+                <a href="our-brands.html">Our Brands</a>
+                <a href="our-work.html">Our Work</a>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h4>Connect</h4>
+
+                <a href="https://wa.me/254798374734">WhatsApp</a>
+                <a href="https://instagram.com/z_i_llah_photography">Instagram</a>
+                <a href="index.html#contact">Project Enquiries</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            <span>
+                © <span id="year"></span> Zillah Collins. All rights reserved.
+            </span>
+
+            <span>Creative &amp; Digital Solutions · Kenya</span>
+
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="js/script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* MOBILE NAVIGATION */
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const mainNav = document.getElementById("primary-navigation");
+
+    if (menuToggle && mainNav) {
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = mainNav.classList.toggle("open");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        mainNav.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                mainNav.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+
+            });
+
+        });
+
+    }
+
+    /* FOOTER YEAR */
+
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+});
+</script>
+
+</body>
+</html>

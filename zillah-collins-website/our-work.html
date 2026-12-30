@@ -1,0 +1,942 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore selected photography, videography, graphic design and brand experiences by Zillah Collins.">
+
+    <meta name="theme-color" content="#193c5b">
+
+    <title>Selected Creative Work | Zillah Collins</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        /* PROJECT FILTERS */
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 35px 0;
+        }
+
+        .filter {
+            padding: 10px 19px;
+            border: 1px solid rgba(198,161,91,.35);
+            background: rgba(25,60,91,.4);
+            color: var(--white);
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--sans);
+            font-size: 12px;
+            transition: .3s ease;
+        }
+
+        .filter:hover,
+        .filter.active {
+            background: var(--gold);
+            color: #193c5b;
+            border-color: var(--gold);
+        }
+
+        /* PROJECT GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .work {
+            position: relative;
+            display: block;
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 9px;
+            border: 1px solid rgba(198,161,91,.22);
+            background: var(--navy-card);
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+
+        .work:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(7,20,33,.3);
+        }
+
+        .work img {
+            display: block;
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        .work:hover img {
+            transform: scale(1.06);
+        }
+
+        .work-label {
+            display: block;
+            padding: 19px;
+            background: linear-gradient(145deg, #365a77, #294d6b);
+        }
+
+        .work-label strong {
+            display: block;
+            color: var(--white);
+            font-family: var(--serif);
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        .work-label small {
+            display: block;
+            color: var(--gold-light);
+            margin-top: 7px;
+            font-size: 11px;
+        }
+
+        .work-label .view-project {
+            display: inline-block;
+            margin-top: 13px;
+            color: var(--grey-light);
+            font-size: 11px;
+        }
+
+        .work.hidden {
+            display: none;
+        }
+
+        /* PROJECT MODAL */
+
+        .project-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(7,18,29,.88);
+            backdrop-filter: blur(9px);
+            overflow-y: auto;
+        }
+
+        .project-modal.active {
+            display: flex;
+        }
+
+        .project-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border: 1px solid rgba(198,161,91,.4);
+            border-radius: 12px;
+            background: linear-gradient(145deg,#36536c,#203f5b);
+            box-shadow: 0 25px 70px rgba(0,0,0,.45);
+            animation: projectAppear .3s ease;
+        }
+
+        @keyframes projectAppear {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-modal-close {
+            position: absolute;
+            z-index: 5;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.3);
+            background: rgba(10,28,44,.88);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .project-modal-close:hover {
+            background: var(--gold);
+            color: #193c5b;
+        }
+
+        .project-modal-main {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+        }
+
+        .project-main-image {
+            min-height: 440px;
+            background: #294d6b;
+        }
+
+        .project-main-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 440px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 48px 38px;
+        }
+
+        .project-info .eyebrow {
+            color: var(--gold-light);
+            margin-bottom: 14px;
+        }
+
+        .project-info h2 {
+            color: var(--white);
+            font-family: var(--serif);
+            font-size: clamp(27px,4vw,40px);
+            line-height: 1.2;
+            margin-bottom: 17px;
+        }
+
+        .project-info p {
+            color: var(--grey-light);
+            font-size: 14px;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+
+        .project-category {
+            width: fit-content;
+            display: inline-block;
+            padding: 7px 14px;
+            border: 1px solid rgba(198,161,91,.45);
+            border-radius: 30px;
+            color: var(--gold-light);
+            font-size: 11px;
+            margin-bottom: 22px;
+        }
+
+        .project-detail-label {
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .project-enquiry {
+            display: inline-block;
+            width: fit-content;
+            margin-top: 8px;
+            padding: 12px 22px;
+            background: var(--gold);
+            color: #193c5b;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+
+        .project-enquiry:hover {
+            background: var(--gold-light);
+        }
+
+        .project-gallery {
+            padding: 25px 30px 30px;
+            border-top: 1px solid rgba(198,161,91,.22);
+        }
+
+        .project-gallery h3 {
+            color: var(--white);
+            font-family: var(--serif);
+            font-size: 21px;
+            margin-bottom: 16px;
+        }
+
+        .project-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 13px;
+        }
+
+        .project-gallery-grid img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .project-gallery-grid:empty {
+            display: none;
+        }
+
+        .project-note {
+            color: var(--grey-light);
+            font-size: 11px;
+            margin-top: 16px;
+        }
+
+        @media(max-width:850px) {
+            .gallery {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media(max-width:650px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .work img {
+                height: 250px;
+            }
+
+            .project-modal {
+                padding: 10px;
+            }
+
+            .project-modal-content {
+                max-width: 470px;
+            }
+
+            .project-modal-main {
+                grid-template-columns: 1fr;
+            }
+
+            .project-main-image,
+            .project-main-image img {
+                min-height: 230px;
+                max-height: 270px;
+            }
+
+            .project-info {
+                padding: 27px 22px;
+            }
+
+            .project-gallery {
+                padding: 22px;
+            }
+
+            .project-gallery-grid img {
+                height: 85px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .project-modal-content,
+            .work img,
+            .work {
+                animation: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- HEADER -->
+
+<header class="site-header">
+    <div class="wrap nav">
+
+        <a class="brand" href="index.html">
+            <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+
+            <span>
+                <strong>Zillah Collins</strong>
+                <small>Creative &amp; Digital Solutions</small>
+            </span>
+        </a>
+
+        <button
+            class="menu"
+            id="menu-toggle"
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="primary-navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="kwetu-place.html">Kwetu Place</a>
+            <a href="clients.html">Clients</a>
+            <a href="our-brands.html">Our Brands</a>
+            <a class="active" href="our-work.html">Our Work</a>
+            <a class="nav-cta" href="index.html#contact">Start a Project ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main id="main-content">
+
+    <!-- INTRO -->
+
+    <section class="page-intro section-pad">
+        <div class="wrap">
+
+            <div class="eyebrow">ZILLAH COLLINS / OUR WORK</div>
+
+            <h1>Selected Creative Work</h1>
+
+            <p>
+                Photography, visual storytelling and creative projects.
+                Explore our creative disciplines and visual portfolio.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- WORK GALLERY -->
+
+    <section class="portfolio-section section-pad" id="work">
+
+        <div class="wrap">
+
+            <div class="section-head reveal">
+
+                <div class="eyebrow">07 / CREATIVE CAPABILITIES</div>
+
+                <h2>Work that brings brands <em>to life.</em></h2>
+
+                <p>
+                    Explore the creative disciplines that help businesses
+                    communicate, connect and create a lasting impression.
+                    Select a project to view its details.
+                </p>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="filters" aria-label="Filter creative work">
+
+                <button class="filter active" data-filter="all" aria-pressed="true">
+                    All Work
+                </button>
+
+                <button class="filter" data-filter="photo" aria-pressed="false">
+                    Photography
+                </button>
+
+                <button class="filter" data-filter="video" aria-pressed="false">
+                    Video
+                </button>
+
+                <button class="filter" data-filter="design" aria-pressed="false">
+                    Design
+                </button>
+
+                <button class="filter" data-filter="brand" aria-pressed="false">
+                    Brand Experiences
+                </button>
+
+            </div>
+
+
+            <!-- GALLERY -->
+
+            <div class="gallery">
+
+
+                <!-- PROJECT 1 -->
+
+                <a href="#"
+                   class="work reveal"
+                   data-cat="photo brand"
+                   data-title="Hospitality Stories"
+                   data-category="Photography · Brand Experience"
+                   data-description="Hospitality photography focuses on presenting spaces, atmosphere and customer experiences through compelling visual storytelling. This portfolio showcase provides an example of the kind of imagery used to introduce hospitality businesses."
+                   data-focus="Hospitality photography, atmosphere and visual storytelling."
+                   data-image="assets/kwetu-place1.jpeg"
+                   data-gallery="assets/kwetu food2.jpeg|assets/hive patisserie.jpeg|assets/hog house.jpeg">
+
+                    <img src="assets/kwetu-place1.jpeg" alt="Hospitality and restaurant visual presentation">
+
+                    <span class="work-label">
+                        <strong>Hospitality Stories</strong>
+                        <small>Photography · Brand Experience</small>
+                        <span class="view-project">Explore Project ↗</span>
+                    </span>
+                </a>
+
+
+                <!-- PROJECT 2 -->
+
+                <a href="#"
+                   class="work reveal"
+                   data-cat="photo"
+                   data-title="Food & Product Visuals"
+                   data-category="Food Photography"
+                   data-description="Food and product photography brings attention to presentation, texture and detail. This collection highlights food-focused visual examples from the portfolio."
+                   data-focus="Food photography, product presentation and visual content."
+                   data-image="assets/hive patisserie.jpeg"
+                   data-gallery="assets/kwetu food2.jpeg|assets/cafe culture.jpeg|assets/hog house.jpeg">
+
+                    <img src="assets/hive patisserie.jpeg" alt="Food and pastry photography">
+
+                    <span class="work-label">
+                        <strong>Food &amp; Product Visuals</strong>
+                        <small>Photography</small>
+                        <span class="view-project">Explore Project ↗</span>
+                    </span>
+                </a>
+
+
+                <!-- PROJECT 3 -->
+
+                <a href="#"
+                   class="work reveal"
+                   data-cat="design brand"
+                   data-title="Visual Identity"
+                   data-category="Graphic Design · Branding"
+                   data-description="Visual identity brings together the elements that help a business communicate consistently. This showcase represents the design and branding discipline, including visual presentation and brand recognition."
+                   data-focus="Graphic design, visual identity and brand presentation."
+                   data-image="assets/mega logo.png"
+                   data-gallery="assets/meetgrid.jpeg|assets/evergreen timber.jpeg|assets/pin plus.jpeg">
+
+                    <img src="assets/mega logo.png" alt="Graphic design and brand identity">
+
+                    <span class="work-label">
+                        <strong>Visual Identity</strong>
+                        <small>Graphic Design · Branding</small>
+                        <span class="view-project">Explore Project ↗</span>
+                    </span>
+                </a>
+
+
+                <!-- PROJECT 4 -->
+
+                <a href="#"
+                   class="work reveal"
+                   data-cat="photo brand"
+                   data-title="Spaces & Experiences"
+                   data-category="Photography · Brand Experience"
+                   data-description="Spaces and experiences photography captures the character of business environments, interiors and customer-facing spaces. It helps audiences understand the atmosphere and visual identity of a place."
+                   data-focus="Interior photography, business spaces and atmosphere."
+                   data-image="assets/kwetu-place1.jpeg"
+                   data-gallery="assets/cafe culture.jpeg|assets/hog house.jpeg|assets/kwetu food2.jpeg">
+
+                    <img src="assets/cafe culture.jpeg" alt="Business interior and hospitality photography">
+
+                    <span class="work-label">
+                        <strong>Spaces &amp; Experiences</strong>
+                        <small>Photography · Brand Experience</small>
+                        <span class="view-project">Explore Project ↗</span>
+                    </span>
+                </a>
+
+
+                <!-- PROJECT 5 -->
+
+                <a href="#"
+                   class="work reveal"
+                   data-cat="video"
+                   data-title="Stories in Motion"
+                   data-category="Videography · Content"
+                   data-description="Video storytelling uses movement, composition and sound to communicate ideas and introduce brands. This section presents videography as one of the creative disciplines in the portfolio."
+                   data-focus="Videography, visual storytelling and digital content."
+                   data-image="assets/zillah-photography-hero.jpeg"
+                   data-gallery="assets/kwetu-place1.jpeg|assets/hive patisserie.jpeg|assets/next cut.jpeg">
+
+                    <img src="assets/zillah-photography-hero.jpeg" alt="Creative video production">
+
+                    <span class="work-label">
+                        <strong>Stories in Motion</strong>
+                        <small>Videography · Content</small>
+                        <span class="view-project">Explore Project ↗</span>
+                    </span>
+                </a>
+
+
+                <!-- PROJECT 6 -->
+
+                <a href="#"
+                   class="work reveal"
+                   data-cat="design"
+                   data-title="Creative Direction"
+                   data-category="Art & Design"
+                   data-description="Creative direction brings visual ideas together into a consistent presentation. It considers composition, style and communication to create a coherent visual experience for a brand or project."
+                   data-focus="Creative direction, art, design and visual communication."
+                   data-image="assets/next cut.jpeg"
+                   data-gallery="assets/etiquette charm.jpeg|assets/vogue beauty.jpeg|assets/evergreen timber.jpeg">
+
+                    <img src="assets/next cut.jpeg" alt="Creative direction and design">
+
+                    <span class="work-label">
+                        <strong>Creative Direction</strong>
+                        <small>Art &amp; Design</small>
+                        <span class="view-project">Explore Project ↗</span>
+                    </span>
+                </a>
+
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="page-cta section-pad">
+        <div class="wrap">
+
+            <h2>Have a project in mind?</h2>
+
+            <p>
+                Let us discuss how we can help bring your ideas to life
+                through photography, design and creative solutions.
+            </p>
+
+            <a class="btn" href="index.html#contact">
+                Start a Project ↗
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+
+<!-- PROJECT DETAIL MODAL -->
+
+<div
+    class="project-modal"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="project-modal-title"
+    aria-hidden="true">
+
+    <div class="project-modal-content">
+
+        <button
+            class="project-modal-close"
+            id="project-close"
+            aria-label="Close project">
+            &times;
+        </button>
+
+
+        <div class="project-modal-main">
+
+            <div class="project-main-image">
+                <img id="project-main-img" src="" alt="">
+            </div>
+
+
+            <div class="project-info">
+
+                <div class="eyebrow">SELECTED CREATIVE WORK</div>
+
+                <h2 id="project-modal-title">Project Title</h2>
+
+                <span class="project-category" id="project-category">
+                    Project Category
+                </span>
+
+                <div class="project-detail-label">Project Overview</div>
+
+                <p id="project-description"></p>
+
+                <div class="project-detail-label">Creative Focus</div>
+
+                <p id="project-focus"></p>
+
+                <a
+                    class="project-enquiry"
+                    href="https://wa.me/254798374734?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20creative%20project."
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Discuss a Similar Project ↗
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="project-gallery">
+
+            <h3>More Visuals</h3>
+
+            <div class="project-gallery-grid" id="project-gallery-grid">
+            </div>
+
+            <p class="project-note">
+                Portfolio imagery shown for visual presentation.
+                Replace illustrative selections with approved final project photographs where necessary.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="wrap">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <a class="brand footer-brand" href="index.html">
+
+                    <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+
+                    <span>
+                        <strong>Zillah Collins</strong>
+                        <small>Creative &amp; Digital Solutions</small>
+                    </span>
+
+                </a>
+
+                <p class="footer-desc">
+                    Creative production, digital marketing, brand development
+                    and business solutions — bringing ideas together to help
+                    businesses build meaningful brand experiences.
+                </p>
+
+            </div>
+
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="kwetu-place.html">Kwetu Place</a>
+                <a href="clients.html">Clients</a>
+                <a href="our-brands.html">Our Brands</a>
+                <a href="our-work.html">Our Work</a>
+            </div>
+
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="services.html">Creative Production</a>
+                <a href="services.html">Digital Marketing</a>
+                <a href="services.html">Brand &amp; Design</a>
+                <a href="services.html">Business Solutions</a>
+            </div>
+
+
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="https://wa.me/254798374734">WhatsApp</a>
+                <a href="https://instagram.com/z_i_llah_photography">Instagram</a>
+                <a href="index.html#contact">Project Enquiries</a>
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            <span>
+                © <span id="year"></span> Zillah Collins. All rights reserved.
+            </span>
+
+            <span>Creative &amp; Digital Solutions · Kenya</span>
+
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="js/script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* FILTER FUNCTIONALITY */
+
+    const filters = document.querySelectorAll(".filter");
+    const projects = document.querySelectorAll(".work");
+
+    filters.forEach(function (filter) {
+
+        filter.addEventListener("click", function () {
+
+            const selected = filter.dataset.filter;
+
+            filters.forEach(function (item) {
+                item.classList.remove("active");
+                item.setAttribute("aria-pressed", "false");
+            });
+
+            filter.classList.add("active");
+            filter.setAttribute("aria-pressed", "true");
+
+            projects.forEach(function (project) {
+
+                const categories = project.dataset.cat.split(" ");
+
+                const shouldShow =
+                    selected === "all" || categories.includes(selected);
+
+                project.classList.toggle("hidden", !shouldShow);
+
+            });
+
+        });
+
+    });
+
+
+    /* PROJECT MODAL */
+
+    const modal = document.getElementById("project-modal");
+    const closeButton = document.getElementById("project-close");
+
+    const title = document.getElementById("project-modal-title");
+    const category = document.getElementById("project-category");
+    const description = document.getElementById("project-description");
+    const focus = document.getElementById("project-focus");
+
+    const mainImage = document.getElementById("project-main-img");
+    const gallery = document.getElementById("project-gallery-grid");
+
+    const projectCards = document.querySelectorAll(".work");
+
+    let previousFocus = null;
+
+
+    function openProject(card) {
+
+        previousFocus = card;
+
+        title.textContent = card.dataset.title;
+        category.textContent = card.dataset.category;
+        description.textContent = card.dataset.description;
+        focus.textContent = card.dataset.focus;
+
+        mainImage.src = card.dataset.image;
+        mainImage.alt = card.dataset.title;
+
+        gallery.innerHTML = "";
+
+        const images = card.dataset.gallery
+            ? card.dataset.gallery.split("|")
+            : [];
+
+        images.forEach(function (imagePath) {
+
+            const image = document.createElement("img");
+
+            image.src = imagePath;
+            image.alt = card.dataset.title + " portfolio visual";
+            image.loading = "lazy";
+
+            gallery.appendChild(image);
+
+        });
+
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+
+    }
+
+
+    function closeProject() {
+
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+
+    }
+
+
+    projectCards.forEach(function (card) {
+
+        card.addEventListener("click", function (event) {
+
+            event.preventDefault();
+            openProject(card);
+
+        });
+
+    });
+
+
+    closeButton.addEventListener("click", closeProject);
+
+
+    modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+            closeProject();
+        }
+
+    });
+
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            modal.classList.contains("active")
+        ) {
+            closeProject();
+        }
+
+    });
+
+
+    /* FOOTER YEAR */
+
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore photography, videography, digital marketing, graphic design, brand development and website management by Zillah Collins.">
+<meta name="theme-color" content="#193c5b">
+
+<title>Our Services | Zillah Collins Creative & Digital Solutions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+:root {
+    --gold: #c6a15b;
+    --gold-light: #e0c98f;
+    --navy: #193c5b;
+    --deep: #203f5b;
+    --card: #294d6b;
+    --white: #f4f1e9;
+    --grey: #c4ccd2;
+    --line: rgba(198,161,91,.25);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--sans);
+    background: linear-gradient(135deg,#203f5b 0%,#344f68 42%,#596675 100%);
+    color: #e9edf0;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1160px,90%);
+    margin: auto;
+}
+
+/* HEADER */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(100deg,rgba(20,49,75,.97),rgba(48,70,91,.96));
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(198,161,91,.35);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.logo-text strong {
+    display: block;
+    font: 600 18px var(--serif);
+}
+
+.logo-text small {
+    display: block;
+    color: var(--grey);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+nav a {
+    color: var(--grey);
+    font-size: 10px;
+    transition: .25s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--gold-light);
+}
+
+.nav-cta {
+    background: var(--gold);
+    color: #17324b !important;
+    padding: 11px 16px;
+    font-weight: 800;
+}
+
+.menu-toggle {
+    display: none;
+    padding: 8px 12px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.page-hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background:
+        linear-gradient(105deg,rgba(16,43,67,.85),rgba(48,75,99,.48)),
+        url('assets/zillah-photography-hero.jpeg') center/cover no-repeat,
+        #244966;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+    padding: 85px 0;
+}
+
+.eyebrow {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    font-weight: 800;
+}
+
+.page-hero h1 {
+    font: 500 clamp(40px,6vw,68px)/1.15 var(--serif);
+    margin: 18px 0;
+    color: white;
+}
+
+.page-hero h1 em,
+h2 em {
+    color: var(--gold-light);
+    font-weight: 500;
+}
+
+.page-hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #e0e6eb;
+    font-size: 13px;
+}
+
+/* GENERAL */
+
+.section {
+    padding: 85px 0;
+}
+
+.dark-section {
+    background: linear-gradient(135deg,#263f58 0%,#344f68 50%,#485d70 100%);
+    border-block: 1px solid var(--line);
+}
+
+h2 {
+    font: 500 clamp(30px,4vw,46px)/1.2 var(--serif);
+    margin: 13px 0 18px;
+}
+
+h3 {
+    font: 500 23px/1.3 var(--serif);
+}
+
+p {
+    color: var(--grey);
+}
+
+.section-heading {
+    max-width: 760px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading p {
+    font-size: 13px;
+}
+
+/* SERVICES GRID */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: linear-gradient(145deg,rgba(75,99,120,.96),rgba(43,68,91,.98));
+    border: 1px solid rgba(198,161,91,.28);
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(9,25,40,.16);
+    transition: .3s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 18px 35px rgba(9,25,40,.25);
+}
+
+.service-image {
+    height: 225px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg,#294d6b,#193c5b);
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .55s;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.06);
+}
+
+.service-number {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--gold);
+    color: #17324b;
+    padding: 6px 11px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.service-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.service-content small {
+    color: var(--gold-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.service-content h3 {
+    margin: 9px 0 12px;
+    color: white;
+}
+
+.service-content p {
+    font-size: 12px;
+    min-height: 65px;
+}
+
+.service-link {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 15px;
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.service-card:hover .service-link {
+    color: white;
+}
+
+/* PROCESS */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+}
+
+.process-card {
+    padding: 27px;
+    background: linear-gradient(145deg,rgba(75,99,120,.96),rgba(43,68,91,.98));
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.process-card span {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.process-card h3 {
+    margin: 14px 0 10px;
+    font-size: 21px;
+}
+
+.process-card p {
+    font-size: 11px;
+}
+
+/* FEATURE SECTION */
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.feature-image {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+}
+
+.feature-text p {
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.feature-text h2 {
+    margin-bottom: 20px;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.tag-list span {
+    padding: 8px 12px;
+    background: linear-gradient(145deg,rgba(75,99,120,.96),rgba(43,68,91,.98));
+    border: 1px solid var(--line);
+    color: var(--grey);
+    font-size: 10px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* CTA */
+
+.contact-box {
+    padding: 40px;
+    background: linear-gradient(145deg,rgba(75,99,120,.96),rgba(43,68,91,.98));
+    border: 1px solid rgba(198,161,91,.35);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.contact-box p {
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #17324b;
+    padding: 13px 21px;
+    font-size: 10px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+/* SERVICE PROFILE MODAL */
+
+.service-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5,17,29,.84);
+    backdrop-filter: blur(7px);
+}
+
+.service-modal.open {
+    display: flex;
+}
+
+.modal-panel {
+    position: relative;
+    width: min(850px,100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: linear-gradient(135deg,#294d6b,#193c5b);
+    border: 1px solid rgba(198,161,91,.55);
+    border-radius: 10px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.4);
+    animation: modalIn .3s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-image {
+    min-height: 430px;
+    background: #203f5b;
+}
+
+.modal-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    object-fit: cover;
+}
+
+.modal-content {
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-content .eyebrow {
+    font-size: 9px;
+}
+
+.modal-content h2 {
+    font-size: 36px;
+    margin: 13px 0;
+}
+
+.modal-content p {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.modal-label {
+    color: var(--gold-light);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.modal-focus {
+    color: #e3e8ed;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    background: rgba(11,34,57,.9);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: var(--gold);
+    color: #17324b;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* FOOTER */
+
+footer {
+    background: linear-gradient(110deg,#173b5c,#203f5b);
+    border-top: 1px solid var(--line);
+    padding: 50px 0 18px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 35px;
+}
+
+.footer-grid h4 {
+    color: var(--gold-light);
+    font-size: 11px;
+    margin-bottom: 13px;
+}
+
+.footer-grid p {
+    color: var(--grey);
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.footer-links a {
+    color: var(--grey);
+    font-size: 10px;
+}
+
+.footer-links a:hover {
+    color: var(--gold-light);
+}
+
+.copyright {
+    border-top: 1px solid var(--line);
+    padding-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #aebbc5;
+    font-size: 9px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+}
+
+@media(max-width:780px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #193c5b;
+        padding: 15px 5%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 12px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .modal-panel {
+        grid-template-columns: 1fr;
+        max-width: 470px;
+    }
+
+    .modal-image,
+    .modal-image img {
+        min-height: 240px;
+        height: 240px;
+    }
+
+    .modal-content {
+        padding: 28px 23px;
+    }
+
+    .modal-content h2 {
+        font-size: 29px;
+    }
+}
+
+@media(max-width:520px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .page-hero {
+        min-height: 390px;
+    }
+
+    .page-hero h1 {
+        font-size: 39px;
+    }
+
+    .services-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-image {
+        height: 310px;
+    }
+
+    .contact-box {
+        display: block;
+        padding: 30px 23px;
+    }
+
+    .contact-box .btn {
+        margin-top: 20px;
+    }
+
+    .footer-grid {
+        gap: 25px 15px;
+    }
+
+    .copyright {
+        flex-direction: column;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+            <span class="logo-text">
+                <strong>Zillah Collins</strong>
+                <small>Creative &amp; Digital Solutions</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mainNav">
+            ☰
+        </button>
+
+        <nav id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="kwetu-place.html">Kwetu Place</a>
+            <a href="clients.html">Clients</a>
+            <a href="our-brands.html">Our Brands</a>
+            <a href="our-work.html">Our Work</a>
+            <a href="index.html#contact" class="nav-cta">Start a Project ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="page-hero">
+    <div class="container hero-content">
+
+        <span class="eyebrow">WHAT WE DO</span>
+
+        <h1>
+            Creative services that
+            <em>move brands forward.</em>
+        </h1>
+
+        <p>
+            From professional photography to digital marketing and brand development,
+            we bring creative ideas and practical digital solutions together
+            to help businesses stand out.
+        </p>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">01 / OUR EXPERTISE</span>
+
+            <h2>
+                Everything your brand needs to <em>connect.</em>
+            </h2>
+
+            <p>
+                A connected range of creative and digital services designed
+                to support your business at different stages of its growth.
+                Select a service to explore its profile.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <article class="service-card"
+                role="button" tabindex="0"
+                data-name="Photography"
+                data-category="Creative Production"
+                data-description="Professional visual storytelling for products, people, hospitality spaces, events and business environments. Photography helps communicate the character and personality of your brand through carefully considered images."
+                data-focus="Product photography, portraits, hospitality, events and business environments."
+                data-image="assets/zillah-photography-hero.jpeg"
+                data-message="Hello Zillah, I'm interested in your photography services.">
+
+                <div class="service-image">
+                    <img src="assets/zillah-photography-hero.jpeg" alt="Professional photography">
+                    <span class="service-number">01</span>
+                </div>
+
+                <div class="service-content">
+                    <small>CREATIVE PRODUCTION</small>
+                    <h3>Photography</h3>
+                    <p>Professional visual storytelling for products, people, hospitality spaces, events and business environments.</p>
+                    <span class="service-link">VIEW SERVICE PROFILE ↗</span>
+                </div>
+            </article>
+
+            <article class="service-card"
+                role="button" tabindex="0"
+                data-name="Videography & Content Creation"
+                data-category="Visual Storytelling"
+                data-description="Video production and engaging content that communicates your story and gives audiences a closer look at your brand. From short-form content to promotional visuals, the focus is on meaningful brand communication."
+                data-focus="Video production, promotional content, short-form videos and brand storytelling."
+                data-image="assets/kwetu food2.jpeg"
+                data-message="Hello Zillah, I'm interested in videography and content creation.">
+
+                <div class="service-image">
+                    <img src="assets/kwetu food2.jpeg" alt="Creative visual content">
+                    <span class="service-number">02</span>
+                </div>
+
+                <div class="service-content">
+                    <small>VISUAL STORYTELLING</small>
+                    <h3>Videography &amp; Content Creation</h3>
+                    <p>Video production and engaging content that communicates your story and gives audiences a closer look at your brand.</p>
+                    <span class="service-link">VIEW SERVICE PROFILE ↗</span>
+                </div>
+            </article>
+
+            <article class="service-card"
+                role="button" tabindex="0"
+                data-name="Digital Marketing"
+                data-category="Digital Growth"
+                data-description="Social media marketing, digital campaigns and content strategies that help businesses reach and engage audiences. The approach brings together relevant content, consistent communication and digital brand presentation."
+                data-focus="Social media marketing, campaign planning, content strategy and digital promotion."
+                data-image="assets/meetgrid.jpeg"
+                data-message="Hello Zillah, I'm interested in digital marketing.">
+
+                <div class="service-image">
+                    <img src="assets/meetgrid.jpeg" alt="Digital marketing">
+                    <span class="service-number">03</span>
+                </div>
+
+                <div class="service-content">
+                    <small>DIGITAL GROWTH</small>
+                    <h3>Digital Marketing</h3>
+                    <p>Social media marketing, digital campaigns and content strategies that help businesses reach and engage audiences.</p>
+                    <span class="service-link">VIEW SERVICE PROFILE ↗</span>
+                </div>
+            </article>
+
+            <article class="service-card"
+                role="button" tabindex="0"
+                data-name="Graphic Design"
+                data-category="Design & Communication"
+                data-description="Promotional graphics, marketing materials and visual communication assets that make your brand recognisable. Design work is developed to communicate information clearly and maintain a consistent visual identity."
+                data-focus="Promotional graphics, social media designs, marketing materials and visual communication."
+                data-image="assets/evergreen timber.jpeg"
+                data-message="Hello Zillah, I'm interested in graphic design.">
+
+                <div class="service-image">
+                    <img src="assets/evergreen timber.jpeg" alt="Graphic design and visual branding">
+                    <span class="service-number">04</span>
+                </div>
+
+                <div class="service-content">
+                    <small>DESIGN &amp; COMMUNICATION</small>
+                    <h3>Graphic Design</h3>
+                    <p>Promotional graphics, marketing materials and visual communication assets that make your brand recognisable.</p>
+                    <span class="service-link">VIEW SERVICE PROFILE ↗</span>
+                </div>
+            </article>
+
+            <article class="service-card"
+                role="button" tabindex="0"
+                data-name="Brand Development"
+                data-category="Brand Identity"
+                data-description="Brand identity and creative direction to help businesses build a consistent, professional and recognisable image. The work focuses on how a business presents itself across its communication and customer touchpoints."
+                data-focus="Brand identity, visual consistency, creative direction and brand presentation."
+                data-image="assets/hive patisserie.jpeg"
+                data-message="Hello Zillah, I'm interested in brand development.">
+
+                <div class="service-image">
+                    <img src="assets/hive patisserie.jpeg" alt="Brand development">
+                    <span class="service-number">05</span>
+                </div>
+
+                <div class="service-content">
+                    <small>BRAND IDENTITY</small>
+                    <h3>Brand Development</h3>
+                    <p>Brand identity and creative direction to help businesses build a consistent, professional and recognisable image.</p>
+                    <span class="service-link">VIEW SERVICE PROFILE ↗</span>
+                </div>
+            </article>
+
+            <article class="service-card"
+                role="button" tabindex="0"
+                data-name="Website & Business Management"
+                data-category="Digital Solutions"
+                data-description="Website design, website management and practical digital support to help businesses establish and maintain their online presence. Solutions are planned around the needs and objectives of each project."
+                data-focus="Website design, website updates, content management and digital business support."
+                data-image="assets/main.png"
+                data-message="Hello Zillah, I'm interested in website and business management services.">
+
+                <div class="service-image">
+                    <img src="assets/main.png" alt="Website and digital business management">
+                    <span class="service-number">06</span>
+                </div>
+
+                <div class="service-content">
+                    <small>DIGITAL SOLUTIONS</small>
+                    <h3>Website &amp; Business Management</h3>
+                    <p>Website management and practical digital support to help businesses maintain and improve their online presence.</p>
+                    <span class="service-link">VIEW SERVICE PROFILE ↗</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="section dark-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">02 / OUR PROCESS</span>
+
+            <h2>
+                From the first conversation to <em>final delivery.</em>
+            </h2>
+
+            <p>
+                We believe a good project needs clear communication,
+                thoughtful planning and attention to detail.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <article class="process-card">
+                <span>STEP 01</span>
+                <h3>Discover</h3>
+                <p>
+                    We understand your business, objectives, audience
+                    and the results you want to achieve.
+                </p>
+            </article>
+
+            <article class="process-card">
+                <span>STEP 02</span>
+                <h3>Plan</h3>
+                <p>
+                    We agree on the creative direction, project scope,
+                    deliverables and timeline.
+                </p>
+            </article>
+
+            <article class="process-card">
+                <span>STEP 03</span>
+                <h3>Create</h3>
+                <p>
+                    We bring the agreed concept to life through
+                    creative production and digital solutions.
+                </p>
+            </article>
+
+            <article class="process-card">
+                <span>STEP 04</span>
+                <h3>Deliver</h3>
+                <p>
+                    We review the work, coordinate feedback
+                    and prepare the agreed final deliverables.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE -->
+
+<section class="section">
+    <div class="container split">
+
+        <div>
+            <img class="feature-image"
+                 src="assets/kwetu-place1.jpeg"
+                 alt="Kwetu Place brand experience">
+        </div>
+
+        <div class="feature-text">
+
+            <span class="eyebrow">03 / CREATIVE EXPERIENCES</span>
+
+            <h2>
+                More than visuals.
+                <em>Complete brand experiences.</em>
+            </h2>
+
+            <p>
+                A strong brand experience is built through the details:
+                how a business looks, how it communicates and how customers
+                experience it across different platforms.
+            </p>
+
+            <p>
+                Our work brings creative production, digital communication
+                and brand presentation together to help businesses express
+                their identity more effectively.
+            </p>
+
+            <div class="tag-list">
+                <span>Visual Storytelling</span>
+                <span>Brand Communication</span>
+                <span>Content Strategy</span>
+                <span>Digital Presence</span>
+            </div>
+
+            <a href="our-work.html" class="text-link">
+                EXPLORE OUR WORK ↗
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="section dark-section" id="contact">
+    <div class="container">
+
+        <div class="contact-box">
+
+            <div>
+                <span class="eyebrow">LET'S WORK TOGETHER</span>
+
+                <h3>Ready to bring your next idea to life?</h3>
+
+                <p>
+                    Tell us about your business and the creative or digital
+                    support you need.
+                </p>
+            </div>
+
+            <a class="btn"
+               href="https://wa.me/254798374734?text=Hello%20Zillah%2C%20I%27d%20like%20to%20enquire%20about%20your%20services."
+               target="_blank"
+               rel="noopener noreferrer">
+                START YOUR ENQUIRY ↗
+            </a>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- SERVICE PROFILE MODAL -->
+
+<div class="service-modal" id="serviceModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="modalName"
+     aria-hidden="true">
+
+    <div class="modal-panel">
+
+        <button class="modal-close" id="modalClose"
+                aria-label="Close service profile">
+            ×
+        </button>
+
+        <div class="modal-image">
+            <img id="modalImage" src="" alt="">
+        </div>
+
+        <div class="modal-content">
+
+            <span class="eyebrow" id="modalCategory"></span>
+
+            <h2 id="modalName"></h2>
+
+            <p id="modalDescription"></p>
+
+            <span class="modal-label">SERVICE AREAS</span>
+
+            <div class="modal-focus" id="modalFocus"></div>
+
+            <a class="btn" id="modalWhatsapp"
+               href="#" target="_blank"
+               rel="noopener noreferrer">
+                ENQUIRE ABOUT THIS SERVICE ↗
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <a href="index.html" class="logo">
+                    <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+                    <span class="logo-text">
+                        <strong>Zillah Collins</strong>
+                        <small>Creative &amp; Digital Solutions</small>
+                    </span>
+                </a>
+
+                <p>
+                    Creative production, digital marketing, brand development
+                    and business solutions — bringing ideas together to help
+                    businesses build meaningful brand experiences.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>EXPLORE</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="kwetu-place.html">Kwetu Place</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>PORTFOLIO</h4>
+                <a href="clients.html">Clients</a>
+                <a href="our-brands.html">Our Brands</a>
+                <a href="our-work.html">Our Work</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>CONNECT</h4>
+                <a href="https://wa.me/254798374734" target="_blank" rel="noopener noreferrer">WhatsApp: +254 798 374734</a>
+                <a href="https://instagram.com/z_i_llah_photography" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="index.html#contact">Project Enquiries</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <span>© <span id="year"></span> Zillah Collins. All rights reserved.</span>
+            <span>Creative &amp; Digital Solutions · Kenya</span>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* SERVICE PROFILE MODAL */
+
+const modal = document.getElementById("serviceModal");
+const modalClose = document.getElementById("modalClose");
+
+const modalImage = document.getElementById("modalImage");
+const modalCategory = document.getElementById("modalCategory");
+const modalName = document.getElementById("modalName");
+const modalDescription = document.getElementById("modalDescription");
+const modalFocus = document.getElementById("modalFocus");
+const modalWhatsapp = document.getElementById("modalWhatsapp");
+
+let previousFocus = null;
+
+function openServiceProfile(card) {
+    previousFocus = document.activeElement;
+
+    const name = card.dataset.name;
+    const category = card.dataset.category;
+    const description = card.dataset.description;
+    const focus = card.dataset.focus;
+    const image = card.dataset.image;
+    const message = card.dataset.message;
+
+    modalImage.src = image;
+    modalImage.alt = name;
+    modalCategory.textContent = category;
+    modalName.textContent = name;
+    modalDescription.textContent = description;
+    modalFocus.textContent = focus;
+
+    modalWhatsapp.href =
+        "https://wa.me/254798374734?text=" +
+        encodeURIComponent(message);
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+
+    modalClose.focus();
+}
+
+function closeServiceProfile() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+
+    if (previousFocus) {
+        previousFocus.focus();
+    }
+}
+
+document.querySelectorAll(".service-card").forEach(card => {
+
+    card.addEventListener("click", () => {
+        openServiceProfile(card);
+    });
+
+    card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openServiceProfile(card);
+        }
+    });
+
+});
+
+modalClose.addEventListener("click", closeServiceProfile);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) {
+        closeServiceProfile();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeServiceProfile();
+    }
+});
+</script>
+
+</body>
+</html>

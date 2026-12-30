@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore the brands and business identities within the wider Zillah Collins creative portfolio.">
+
+    <meta name="theme-color" content="#193c5b">
+
+    <title>Our Brands | Zillah Collins</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Brand profile interaction */
+
+        .brand-card {
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .brand-card img {
+            transition: transform .4s ease;
+        }
+
+        .brand-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .brand-card small {
+            color: var(--gold-light);
+            display: inline-block;
+            margin-top: 5px;
+            transition: letter-spacing .3s ease;
+        }
+
+        .brand-card:hover small {
+            letter-spacing: .5px;
+        }
+
+        .brand-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(7, 18, 29, .85);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .brand-modal.active {
+            display: flex;
+        }
+
+        .brand-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: linear-gradient(145deg, #36536c, #203f5b);
+            border: 1px solid rgba(198, 161, 91, .4);
+            border-radius: 12px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, .4);
+            animation: modalAppear .3s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-modal-image {
+            min-height: 390px;
+            background: #294d6b;
+        }
+
+        .brand-modal-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 390px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-modal-info {
+            padding: 48px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-modal-info .eyebrow {
+            color: var(--gold-light);
+            margin-bottom: 14px;
+        }
+
+        .brand-modal-info h2 {
+            font-family: var(--serif);
+            font-size: clamp(27px, 4vw, 38px);
+            line-height: 1.2;
+            color: var(--white);
+            margin-bottom: 14px;
+        }
+
+        .brand-modal-info p {
+            color: var(--grey-light);
+            line-height: 1.8;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .brand-category {
+            display: inline-block;
+            width: fit-content;
+            padding: 7px 13px;
+            border: 1px solid rgba(198, 161, 91, .45);
+            color: var(--gold-light);
+            border-radius: 30px;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        .brand-detail-label {
+            color: var(--gold-light);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .brand-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 5;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.3);
+            background: rgba(10, 28, 44, .85);
+            color: white;
+            font-size: 23px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-modal-close:hover {
+            background: var(--gold);
+            color: #193c5b;
+        }
+
+        .brand-modal-action {
+            display: inline-block;
+            width: fit-content;
+            margin-top: 8px;
+            padding: 12px 22px;
+            background: var(--gold);
+            color: #193c5b;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .brand-modal-action:hover {
+            background: var(--gold-light);
+        }
+
+        .brand-modal-hint {
+            font-size: 11px !important;
+            margin-top: 15px;
+            opacity: .8;
+        }
+
+        .brand-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 130px;
+            font-family: var(--serif);
+            font-size: 42px;
+            color: var(--gold-light);
+            background: linear-gradient(135deg, #294d6b, #193c5b);
+        }
+
+        @media (max-width: 650px) {
+            .brand-modal {
+                padding: 12px;
+            }
+
+            .brand-modal-content {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+            }
+
+            .brand-modal-image,
+            .brand-modal-image img {
+                min-height: 230px;
+                max-height: 260px;
+            }
+
+            .brand-modal-info {
+                padding: 28px 23px;
+            }
+
+            .brand-modal-info h2 {
+                font-size: 29px;
+            }
+
+            .brand-modal-close {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .brand-modal-content {
+                animation: none;
+            }
+
+            .brand-card img {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="wrap nav">
+
+        <a class="brand" href="index.html">
+            <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+            <span>
+                <strong>Zillah Collins</strong>
+                <small>Creative &amp; Digital Solutions</small>
+            </span>
+        </a>
+
+        <button
+            class="menu"
+            id="menu-toggle"
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav id="primary-navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="kwetu-place.html">Kwetu Place</a>
+            <a href="clients.html">Clients</a>
+            <a class="active" href="our-brands.html">Our Brands</a>
+            <a href="our-work.html">Our Work</a>
+            <a class="nav-cta" href="index.html#contact">Start a Project ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main id="main-content">
+
+    <!-- PAGE INTRO -->
+    <section class="page-intro section-pad">
+        <div class="wrap">
+
+            <div class="eyebrow">ZILLAH COLLINS / OUR BRANDS</div>
+
+            <h1>Our Brands</h1>
+
+            <p>
+                Explore the brands and business identities within
+                the wider creative ecosystem.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- BRAND COLLECTION -->
+    <section class="portfolio-section brands-section section-pad" id="brands">
+
+        <div class="wrap">
+
+            <div class="section-head reveal">
+
+                <div class="eyebrow">06 / OUR BRANDS &amp; BUSINESS PORTFOLIO</div>
+
+                <h2>A diverse network of <em>businesses.</em></h2>
+
+                <p>
+                    Explore the businesses and brand environments represented
+                    across our portfolio. Each has its own identity,
+                    audience and story. Select a brand to discover more.
+                </p>
+
+            </div>
+
+
+            <div class="brand-groups">
+
+                <!-- MINKA GROUP -->
+                <article class="brand-group reveal">
+
+                    <h3><i class="gold-dot"></i> Minka Digital Solutions</h3>
+
+                    <p>
+                        A collection of businesses and brand identities
+                        within the wider portfolio.
+                    </p>
+
+                    <div class="brand-list">
+
+                        <a class="brand-card" href="#"
+                           data-name="Niko Natural"
+                           data-category="Natural Beauty & Personal Care"
+                           data-description="Niko Natural is presented as a natural beauty and personal-care brand. Its identity can be explored through its product presentation, visual style and approach to everyday personal care."
+                           data-focus="Natural beauty, product identity and personal care."
+                           data-image="assets/niko natural.jpeg">
+
+                            <img src="assets/niko natural.jpeg" alt="Niko Natural brand">
+                            <span>
+                                <strong>Niko Natural</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Vogue Beauty Spa"
+                           data-category="Beauty & Wellness"
+                           data-description="Vogue Beauty Spa is presented as a beauty and wellness business. Its brand profile highlights the importance of an inviting identity, customer experience and professional beauty presentation."
+                           data-focus="Beauty, wellness and customer experience."
+                           data-image="assets/vogue beauty.jpeg">
+
+                            <img src="assets/vogue beauty.jpeg" alt="Vogue Beauty Spa brand">
+                            <span>
+                                <strong>Vogue Beauty Spa</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Evergreen Timberyard"
+                           data-category="Timber & Building Materials"
+                           data-description="Evergreen Timberyard is presented as a timber and building-materials business. The brand profile provides a space to showcase its identity and its place in the construction and materials market."
+                           data-focus="Timber, building materials and business identity."
+                           data-image="assets/evergreen timber.jpeg">
+
+                            <img src="assets/evergreen timber.jpeg" alt="Evergreen Timberyard brand">
+                            <span>
+                                <strong>Evergreen Timberyard</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Hudson Furniture"
+                           data-category="Furniture & Home"
+                           data-description="Hudson Furniture is presented as a furniture and home-focused business. Its brand profile introduces the business through its visual identity and product presentation."
+                           data-focus="Furniture, home products and visual presentation."
+                           data-image="assets/hudson-funiture.jpeg">
+
+                            <img src="assets/hudson-funiture.jpeg" alt="Hudson Furniture brand">
+                            <span>
+                                <strong>Hudson Furniture</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Hive Pastries"
+                           data-category="Food & Bakery"
+                           data-description="Hive Pastries is presented as a bakery and pastry brand. Its profile showcases the visual identity associated with food presentation, product appeal and customer-facing branding."
+                           data-focus="Pastries, food presentation and bakery branding."
+                           data-image="assets/hive patisserie.jpeg">
+
+                            <img src="assets/hive patisserie.jpeg" alt="Hive Pastries brand">
+                            <span>
+                                <strong>Hive Pastries</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Meat Grid"
+                           data-category="Food & Business"
+                           data-description="Meat Grid is included in the wider brand collection. This profile provides an introduction to its business identity and a place to present its brand imagery."
+                           data-focus="Food business identity and brand presentation."
+                           data-image="assets/meetgrid.jpeg">
+
+                            <img src="assets/meetgrid.jpeg" alt="Meat Grid brand">
+                            <span>
+                                <strong>Meat Grid</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Meatshed"
+                           data-category="Food & Meat Business"
+                           data-description="Meatshed is included as part of the wider business portfolio. Its profile provides a dedicated introduction to the brand and its visual identity."
+                           data-focus="Food business and brand identity."
+                           data-image="assets/meetgrid.jpeg">
+
+                            <img src="assets/meetgrid.jpeg" alt="Meatshed brand image">
+                            <span>
+                                <strong>Meatshed</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Painplast"
+                           data-category="Business & Services"
+                           data-description="Painplast is represented within the wider portfolio as a business identity. Its profile can be expanded with verified information about its products, services and brand story."
+                           data-focus="Business identity and brand presentation."
+                           data-image="">
+
+                            <span class="brand-placeholder">P</span>
+                            <span>
+                                <strong>Painplast</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Caffe Leo"
+                           data-category="Hospitality & Coffee"
+                           data-description="Caffe Leo is presented as a coffee and hospitality brand. Its profile introduces the brand through its visual identity and the experience associated with its business."
+                           data-focus="Coffee, hospitality and brand experience."
+                           data-image="assets/cafe culture.jpeg">
+
+                            <img src="assets/cafe culture.jpeg" alt="Caffe Leo brand image">
+                            <span>
+                                <strong>Caffe Leo</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Hog House"
+                           data-category="Food & Hospitality"
+                           data-description="Hog House is included in the wider brand portfolio as a food and hospitality identity. Its profile offers an introduction to the brand and its visual presentation."
+                           data-focus="Food, hospitality and customer-facing branding."
+                           data-image="assets/hog house.jpeg">
+
+                            <img src="assets/hog house.jpeg" alt="Hog House brand">
+                            <span>
+                                <strong>Hog House</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- ASSOCIATED BUSINESSES -->
+                <article class="brand-group reveal">
+
+                    <h3><i class="gold-dot"></i> Other Associated Businesses</h3>
+
+                    <p>
+                        Additional brands and business identities
+                        in the wider portfolio.
+                    </p>
+
+                    <div class="brand-list">
+
+                        <a class="brand-card" href="#"
+                           data-name="JMSimporose"
+                           data-category="Business & Enterprise"
+                           data-description="JMSimporose is featured as an associated business within the portfolio. This profile introduces its identity and provides space to showcase its business presence."
+                           data-focus="Business identity and corporate presentation."
+                           data-image="assets/jm logo.jpeg">
+
+                            <img src="assets/jm logo.jpeg" alt="JMSimporose brand">
+                            <span>
+                                <strong>JMSimporose</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Etiquette Charm Beauty Spa"
+                           data-category="Beauty & Personal Care"
+                           data-description="Etiquette Charm Beauty Spa is presented as a beauty and personal-care brand. Its profile highlights its visual identity and provides an introduction to the business."
+                           data-focus="Beauty, personal care and brand presentation."
+                           data-image="assets/etiquette charm.jpeg">
+
+                            <img src="assets/etiquette charm.jpeg" alt="Etiquette Charm Beauty Spa brand">
+                            <span>
+                                <strong>Etiquette Charm Beauty Spa</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="Kaya Whitemeat"
+                           data-category="Food & Retail"
+                           data-description="Kaya Whitemeat is featured as an associated business in the wider portfolio. Its profile provides an introduction to its identity and business presentation."
+                           data-focus="Food business and brand identity."
+                           data-image="assets/kaya.webp">
+
+                            <img src="assets/kaya.webp" alt="Kaya Whitemeat brand">
+                            <span>
+                                <strong>Kaya Whitemeat</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+
+                        <a class="brand-card" href="#"
+                           data-name="NextCut Barbershop & Spa"
+                           data-category="Grooming & Lifestyle"
+                           data-description="NextCut Barbershop & Spa is presented as a grooming and lifestyle business. Its profile introduces the brand through its identity and visual presentation."
+                           data-focus="Barbering, grooming and lifestyle."
+                           data-image="assets/next cut.jpeg">
+
+                            <img src="assets/next cut.jpeg" alt="NextCut Barbershop and Spa brand">
+                            <span>
+                                <strong>NextCut Barbershop &amp; Spa</strong>
+                                <small>Explore Brand ↗</small>
+                            </span>
+                        </a>
+
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="page-cta section-pad">
+        <div class="wrap">
+
+            <h2>Have a project in mind?</h2>
+
+            <p>
+                Let us discuss how we can help bring your ideas to life
+                through creative production, branding and digital solutions.
+            </p>
+
+            <a class="btn" href="index.html#contact">
+                Start a Project ↗
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+
+<!-- BRAND PROFILE MODAL -->
+<div
+    class="brand-modal"
+    id="brand-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-brand-name"
+    aria-hidden="true">
+
+    <div class="brand-modal-content">
+
+        <button
+            class="brand-modal-close"
+            id="modal-close"
+            aria-label="Close brand profile">
+            &times;
+        </button>
+
+        <div class="brand-modal-image">
+            <img id="modal-image" src="" alt="">
+        </div>
+
+        <div class="brand-modal-info">
+
+            <div class="eyebrow">BRAND PROFILE</div>
+
+            <h2 id="modal-brand-name">Brand Name</h2>
+
+            <span class="brand-category" id="modal-category">
+                Brand Category
+            </span>
+
+            <div class="brand-detail-label">About the brand</div>
+
+            <p id="modal-description"></p>
+
+            <div class="brand-detail-label">Brand focus</div>
+
+            <p id="modal-focus"></p>
+
+            <a class="brand-modal-action"
+               id="modal-contact"
+               href="https://wa.me/254798374734?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20brand%20portfolio."
+               target="_blank"
+               rel="noopener noreferrer">
+                Make an Enquiry ↗
+            </a>
+
+            <p class="brand-modal-hint">
+                Explore more brands in our portfolio by closing this profile.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="wrap">
+
+        <div class="footer-grid">
+
+            <div>
+                <a class="brand footer-brand" href="index.html">
+                    <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+
+                    <span>
+                        <strong>Zillah Collins</strong>
+                        <small>Creative &amp; Digital Solutions</small>
+                    </span>
+                </a>
+
+                <p class="footer-desc">
+                    Creative production, digital marketing, brand development
+                    and business solutions — bringing ideas together to help
+                    businesses build meaningful brand experiences.
+                </p>
+            </div>
+
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="kwetu-place.html">Kwetu Place</a>
+                <a href="clients.html">Clients</a>
+                <a href="our-brands.html">Our Brands</a>
+                <a href="our-work.html">Our Work</a>
+            </div>
+
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="services.html">Creative Production</a>
+                <a href="services.html">Digital Marketing</a>
+                <a href="services.html">Brand &amp; Design</a>
+                <a href="services.html">Business Solutions</a>
+            </div>
+
+
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="https://wa.me/254798374734">WhatsApp</a>
+                <a href="https://instagram.com/z_i_llah_photography">Instagram</a>
+                <a href="index.html#contact">Project Enquiries</a>
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+            <span>
+                © <span id="year"></span> Zillah Collins. All rights reserved.
+            </span>
+
+            <span>Creative &amp; Digital Solutions · Kenya</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="js/script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const modal = document.getElementById("brand-modal");
+    const closeButton = document.getElementById("modal-close");
+
+    const modalName = document.getElementById("modal-brand-name");
+    const modalCategory = document.getElementById("modal-category");
+    const modalDescription = document.getElementById("modal-description");
+    const modalFocus = document.getElementById("modal-focus");
+    const modalImage = document.getElementById("modal-image");
+
+    const brandCards = document.querySelectorAll(".brand-card");
+
+    let previousFocus = null;
+
+    function openBrand(card) {
+
+        previousFocus = card;
+
+        const name = card.dataset.name;
+        const category = card.dataset.category;
+        const description = card.dataset.description;
+        const focus = card.dataset.focus;
+        const image = card.dataset.image;
+
+        modalName.textContent = name;
+        modalCategory.textContent = category;
+        modalDescription.textContent = description;
+        modalFocus.textContent = focus;
+
+        if (image) {
+            modalImage.src = image;
+            modalImage.alt = name + " brand image";
+            modalImage.parentElement.style.display = "block";
+        } else {
+            modalImage.removeAttribute("src");
+            modalImage.alt = "";
+            modalImage.parentElement.style.display = "none";
+        }
+
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+    }
+
+    function closeBrand() {
+
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+    }
+
+    brandCards.forEach(function (card) {
+
+        card.addEventListener("click", function (event) {
+
+            event.preventDefault();
+            openBrand(card);
+
+        });
+
+        card.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openBrand(card);
+            }
+
+        });
+
+    });
+
+    closeButton.addEventListener("click", closeBrand);
+
+    modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+            closeBrand();
+        }
+
+    });
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape" && modal.classList.contains("active")) {
+            closeBrand();
+        }
+
+    });
+
+    // Footer year
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+});
+</script>
+
+</body>
+</html>

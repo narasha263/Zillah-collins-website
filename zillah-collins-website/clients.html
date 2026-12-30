@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore selected businesses and brands represented in the Zillah Collins creative portfolio.">
+
+    <meta name="theme-color" content="#193c5b">
+
+    <title>Selected Clients | Zillah Collins</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        /* CLIENT CARDS */
+
+        .client {
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform .3s ease, background .3s ease;
+        }
+
+        .client:hover {
+            transform: translateX(5px);
+        }
+
+        .client img {
+            transition: transform .4s ease;
+        }
+
+        .client:hover img {
+            transform: scale(1.06);
+        }
+
+        .client small {
+            color: var(--gold-light);
+        }
+
+        .client .view-client {
+            display: block;
+            color: var(--grey-light);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        /* CLIENT PROFILE MODAL */
+
+        .client-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(7,18,29,.88);
+            backdrop-filter: blur(9px);
+            overflow-y: auto;
+        }
+
+        .client-modal.active {
+            display: flex;
+        }
+
+        .client-modal-content {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(198,161,91,.4);
+            border-radius: 12px;
+            background: linear-gradient(145deg,#36536c,#203f5b);
+            box-shadow: 0 25px 70px rgba(0,0,0,.45);
+            animation: clientAppear .3s ease;
+        }
+
+        @keyframes clientAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .client-modal-close {
+            position: absolute;
+            z-index: 5;
+            top: 14px;
+            right: 14px;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            background: rgba(10,28,44,.88);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .client-modal-close:hover {
+            background: var(--gold);
+            color: #193c5b;
+        }
+
+        .client-modal-image {
+            min-height: 400px;
+            background: #294d6b;
+        }
+
+        .client-modal-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+        }
+
+        .client-modal-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 45px 35px;
+        }
+
+        .client-modal-info .eyebrow {
+            color: var(--gold-light);
+            margin-bottom: 14px;
+        }
+
+        .client-modal-info h2 {
+            color: var(--white);
+            font-family: var(--serif);
+            font-size: clamp(27px,4vw,38px);
+            line-height: 1.2;
+            margin-bottom: 17px;
+        }
+
+        .client-category {
+            width: fit-content;
+            display: inline-block;
+            padding: 7px 14px;
+            border: 1px solid rgba(198,161,91,.45);
+            border-radius: 30px;
+            color: var(--gold-light);
+            font-size: 11px;
+            margin-bottom: 22px;
+        }
+
+        .client-detail-label {
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .client-modal-info p {
+            color: var(--grey-light);
+            font-size: 14px;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+
+        .client-modal-action {
+            display: inline-block;
+            width: fit-content;
+            margin-top: 8px;
+            padding: 12px 22px;
+            background: var(--gold);
+            color: #193c5b;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .client-modal-action:hover {
+            background: var(--gold-light);
+        }
+
+        .client-modal-note {
+            font-size: 11px !important;
+            margin-top: 15px;
+            opacity: .8;
+        }
+
+        @media(max-width:650px) {
+
+            .client-modal {
+                padding: 10px;
+            }
+
+            .client-modal-content {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+
+            .client-modal-image,
+            .client-modal-image img {
+                min-height: 230px;
+                max-height: 260px;
+            }
+
+            .client-modal-info {
+                padding: 27px 22px;
+            }
+
+            .client-modal-info h2 {
+                font-size: 29px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .client-modal-content,
+            .client,
+            .client img {
+                animation: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+
+<!-- HEADER -->
+
+<header class="site-header">
+    <div class="wrap nav">
+
+        <a class="brand" href="index.html">
+
+            <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+
+            <span>
+                <strong>Zillah Collins</strong>
+                <small>Creative &amp; Digital Solutions</small>
+            </span>
+
+        </a>
+
+
+        <button
+            class="menu"
+            id="menu-toggle"
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+            ☰
+        </button>
+
+
+        <nav id="primary-navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="kwetu-place.html">Kwetu Place</a>
+            <a class="active" href="clients.html">Clients</a>
+            <a href="our-brands.html">Our Brands</a>
+            <a href="our-work.html">Our Work</a>
+            <a class="nav-cta" href="index.html#contact">Start a Project ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<main id="main-content">
+
+
+    <!-- PAGE INTRO -->
+
+    <section class="page-intro section-pad">
+
+        <div class="wrap">
+
+            <div class="eyebrow">ZILLAH COLLINS / CLIENTS</div>
+
+            <h1>Selected Clients</h1>
+
+            <p>
+                A look at the businesses and brands represented
+                in the Zillah Collins portfolio.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CLIENT PORTFOLIO -->
+
+    <section class="portfolio-section section-pad" id="clients">
+
+        <div class="wrap">
+
+
+            <div class="section-head reveal">
+
+                <div class="eyebrow">05 / SELECTED CLIENTS &amp; BRANDS</div>
+
+                <h2>Businesses with <em>distinct identities.</em></h2>
+
+                <p>
+                    Explore businesses across hospitality, beauty,
+                    corporate enterprises and digital platforms.
+                    Select a business to discover its profile.
+                </p>
+
+            </div>
+
+
+
+            <div class="clients-grid">
+
+
+                <!-- HOSPITALITY -->
+
+                <article class="client-group reveal">
+
+                    <h3><i class="gold-dot"></i> Hospitality &amp; Food</h3>
+
+                    <p>
+                        Food photography, restaurant visuals, cafes
+                        and dining experiences.
+                    </p>
+
+                    <div class="client-list">
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Kwetu Place"
+                           data-category="Hospitality & Multi-Business"
+                           data-description="Kwetu Place is presented as a multi-business destination bringing together different business concepts under one wider identity. Its portfolio profile introduces its hospitality and business environment."
+                           data-focus="Multi-business identity, hospitality and business presentation."
+                           data-image="assets/kwetu-place1.jpeg">
+
+                            <img src="assets/kwetu-place1.jpeg" alt="Kwetu Place">
+
+                            <span>
+                                <b>Kwetu Place</b>
+                                <small>Multi-business brand</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Kwetu Grill"
+                           data-category="Restaurant & Dining"
+                           data-description="Kwetu Grill is featured as a food and dining business within the Kwetu portfolio. Its profile highlights the hospitality identity and food presentation associated with the brand."
+                           data-focus="Restaurant identity, food presentation and dining experience."
+                           data-image="assets/kwetu food2.jpeg">
+
+                            <img src="assets/kwetu food2.jpeg" alt="Kwetu Grill">
+
+                            <span>
+                                <b>Kwetu Grill</b>
+                                <small>Restaurant &amp; dining</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Hive Patisserie"
+                           data-category="Bakery & Desserts"
+                           data-description="Hive Patisserie is presented as a bakery and dessert business. Its profile showcases the brand's food-focused visual identity and product presentation."
+                           data-focus="Pastry presentation, food photography and bakery branding."
+                           data-image="assets/hive patisserie.jpeg">
+
+                            <img src="assets/hive patisserie.jpeg" alt="Hive Patisserie">
+
+                            <span>
+                                <b>Hive Patisserie</b>
+                                <small>Bakery &amp; desserts</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Hog House"
+                           data-category="Restaurant & Smokehouse"
+                           data-description="Hog House is included in the hospitality portfolio as a food and restaurant identity. Its profile provides a space to introduce its visual presentation and business identity."
+                           data-focus="Food, restaurant identity and hospitality presentation."
+                           data-image="assets/hog house.jpeg">
+
+                            <img src="assets/hog house.jpeg" alt="Hog House">
+
+                            <span>
+                                <b>Hog House</b>
+                                <small>Restaurant &amp; smokehouse</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Café Culture"
+                           data-category="Café & Hospitality"
+                           data-description="Café Culture is presented as a café and hospitality business. Its profile introduces the brand through its business identity and customer-facing visual presentation."
+                           data-focus="Café culture, hospitality and visual storytelling."
+                           data-image="assets/cafe culture.jpeg">
+
+                            <img src="assets/cafe culture.jpeg" alt="Café Culture">
+
+                            <span>
+                                <b>Café Culture</b>
+                                <small>Café experience</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+                    </div>
+
+                </article>
+
+
+
+
+                <!-- BEAUTY -->
+
+                <article class="client-group reveal">
+
+                    <h3><i class="gold-dot"></i> Beauty, Grooming &amp; Lifestyle</h3>
+
+                    <p>
+                        Salons, barbershops, wellness lounges
+                        and personal care brands.
+                    </p>
+
+                    <div class="client-list">
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="NextCut Barbershop"
+                           data-category="Grooming & Lifestyle"
+                           data-description="NextCut Barbershop is featured as a grooming business within the client portfolio. Its profile introduces the business identity and its customer-facing presentation."
+                           data-focus="Barbering, grooming and lifestyle branding."
+                           data-image="assets/next cut.jpeg">
+
+                            <img src="assets/next cut.jpeg" alt="NextCut Barbershop">
+
+                            <span>
+                                <b>NextCut Barbershop</b>
+                                <small>Specialist grooming</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Elizabeth Charm"
+                           data-category="Beauty & Lifestyle"
+                           data-description="Elizabeth Charm is included in the beauty and lifestyle portfolio. Its profile introduces the brand through its visual identity and business presentation."
+                           data-focus="Beauty, lifestyle and brand presentation."
+                           data-image="assets/elizabeth charm.jpeg">
+
+                            <img src="assets/elizabeth charm.jpeg" alt="Elizabeth Charm">
+
+                            <span>
+                                <b>Elizabeth Charm</b>
+                                <small>Beauty &amp; lifestyle</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Work Beauty Bar"
+                           data-category="Beauty & Personal Care"
+                           data-description="Work Beauty Bar is presented as a beauty and personal-care business. Its profile showcases its visual identity and the presentation of its beauty-focused brand."
+                           data-focus="Beauty services, personal care and visual branding."
+                           data-image="assets/beauty bar.jpeg">
+
+                            <img src="assets/beauty bar.jpeg" alt="Work Beauty Bar">
+
+                            <span>
+                                <b>Work Beauty Bar</b>
+                                <small>Nails, hair &amp; beauty</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Monature"
+                           data-category="Skincare & Essentials"
+                           data-description="Monature is represented as a skincare and essentials brand. Its profile introduces its identity and visual presentation within the wider portfolio."
+                           data-focus="Skincare, product presentation and personal-care branding."
+                           data-image="assets/monature.jpeg">
+
+                            <img src="assets/monature.jpeg" alt="Monature">
+
+                            <span>
+                                <b>Monature</b>
+                                <small>Skincare &amp; essentials</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+                    </div>
+
+                </article>
+
+
+
+
+                <!-- CORPORATE -->
+
+                <article class="client-group reveal">
+
+                    <h3><i class="gold-dot"></i> Business &amp; Corporate</h3>
+
+                    <p>
+                        Commercial products, manufacturing,
+                        interior décor and service firms.
+                    </p>
+
+                    <div class="client-list">
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Evergreen Timber"
+                           data-category="Timber & Wood Products"
+                           data-description="Evergreen Timber is featured as a timber and wood-products business. Its profile provides an introduction to its commercial identity and product-focused presentation."
+                           data-focus="Timber products, commercial presentation and brand identity."
+                           data-image="assets/evergreen timber.jpeg">
+
+                            <img src="assets/evergreen timber.jpeg" alt="Evergreen Timber">
+
+                            <span>
+                                <b>Evergreen Timber</b>
+                                <small>Wood products</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Milute Curtains"
+                           data-category="Interior Décor"
+                           data-description="Milute Curtains is presented as an interior décor business. Its profile highlights the business identity and visual presentation associated with interior styling."
+                           data-focus="Curtains, interior décor and product presentation."
+                           data-image="assets/milute curtains.jpeg">
+
+                            <img src="assets/milute curtains.jpeg" alt="Milute Curtains">
+
+                            <span>
+                                <b>Milute Curtains</b>
+                                <small>Interior décor</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Pin Plus"
+                           data-category="Business Solutions"
+                           data-description="Pin Plus is included in the corporate portfolio as a business identity. Its profile offers an introduction to the brand and a space for verified information about its activities."
+                           data-focus="Business identity and professional presentation."
+                           data-image="assets/pin plus.jpeg">
+
+                            <img src="assets/pin plus.jpeg" alt="Pin Plus">
+
+                            <span>
+                                <b>Pin Plus</b>
+                                <small>Business solutions</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+                    </div>
+
+                </article>
+
+
+
+
+                <!-- DIGITAL -->
+
+                <article class="client-group reveal">
+
+                    <h3><i class="gold-dot"></i> Digital &amp; Marketing</h3>
+
+                    <p>
+                        Technology platforms, agencies
+                        and digital innovators.
+                    </p>
+
+                    <div class="client-list">
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Mega Digital Solutions"
+                           data-category="Digital & Creative Technology"
+                           data-description="Mega Digital Solutions is presented as a digital and creative technology business. Its profile introduces the brand through its visual identity and position within the digital business space."
+                           data-focus="Digital solutions, creative technology and brand identity."
+                           data-image="assets/mega logo.png">
+
+                            <img src="assets/mega logo.png" alt="Mega Digital Solutions">
+
+                            <span>
+                                <b>Mega Digital Solutions</b>
+                                <small>Creative tech agency</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+
+                        <a href="#"
+                           class="client"
+                           data-name="Meetgrid"
+                           data-category="Events & Networking"
+                           data-description="Meetgrid is featured as an events and networking-related digital brand. Its profile provides an introduction to its identity and visual presentation."
+                           data-focus="Digital identity, events and networking."
+                           data-image="assets/meetgrid.jpeg">
+
+                            <img src="assets/meetgrid.jpeg" alt="Meetgrid">
+
+                            <span>
+                                <b>Meetgrid</b>
+                                <small>Events &amp; networking</small>
+                                <span class="view-client">Explore Profile ↗</span>
+                            </span>
+
+                        </a>
+
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+            <p class="note">
+                Client names, business descriptions and working relationships
+                should be confirmed before publication.
+            </p>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CTA -->
+
+    <section class="page-cta section-pad">
+
+        <div class="wrap">
+
+            <h2>Have a project in mind?</h2>
+
+            <p>
+                Let us discuss how we can help bring your ideas to life
+                through creative production, branding and digital solutions.
+            </p>
+
+            <a class="btn" href="index.html#contact">
+                Start a Project ↗
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- CLIENT PROFILE MODAL -->
+
+<div
+    class="client-modal"
+    id="client-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="client-modal-title"
+    aria-hidden="true">
+
+    <div class="client-modal-content">
+
+
+        <button
+            class="client-modal-close"
+            id="client-close"
+            aria-label="Close client profile">
+            &times;
+        </button>
+
+
+        <div class="client-modal-image">
+            <img id="client-modal-img" src="" alt="">
+        </div>
+
+
+        <div class="client-modal-info">
+
+            <div class="eyebrow">CLIENT PROFILE</div>
+
+            <h2 id="client-modal-title">Business Name</h2>
+
+            <span class="client-category" id="client-modal-category">
+                Business Category
+            </span>
+
+            <div class="client-detail-label">About the business</div>
+
+            <p id="client-modal-description"></p>
+
+            <div class="client-detail-label">Business focus</div>
+
+            <p id="client-modal-focus"></p>
+
+            <a
+                class="client-modal-action"
+                href="https://wa.me/254798374734?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20creative%20services."
+                target="_blank"
+                rel="noopener noreferrer">
+                Discuss a Project ↗
+            </a>
+
+            <p class="client-modal-note">
+                Explore more businesses in our portfolio by closing this profile.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="wrap">
+
+        <div class="footer-grid">
+
+
+            <div>
+
+                <a class="brand footer-brand" href="index.html">
+
+                    <img src="assets/quality-concept-logo.webp" alt="Zillah Collins logo">
+
+                    <span>
+                        <strong>Zillah Collins</strong>
+                        <small>Creative &amp; Digital Solutions</small>
+                    </span>
+
+                </a>
+
+
+                <p class="footer-desc">
+                    Creative production, digital marketing, brand development
+                    and business solutions — bringing ideas together to help
+                    businesses build meaningful brand experiences.
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>Explore</h4>
+
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="kwetu-place.html">Kwetu Place</a>
+                <a href="clients.html">Clients</a>
+                <a href="our-brands.html">Our Brands</a>
+                <a href="our-work.html">Our Work</a>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>Services</h4>
+
+                <a href="services.html">Creative Production</a>
+                <a href="services.html">Digital Marketing</a>
+                <a href="services.html">Brand &amp; Design</a>
+                <a href="services.html">Business Solutions</a>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>Connect</h4>
+
+                <a href="https://wa.me/254798374734">WhatsApp</a>
+                <a href="https://instagram.com/z_i_llah_photography">Instagram</a>
+                <a href="index.html#contact">Project Enquiries</a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="copyright">
+
+            <span>
+                © <span id="year"></span> Zillah Collins. All rights reserved.
+            </span>
+
+            <span>Creative &amp; Digital Solutions · Kenya</span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script src="js/script.js"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const modal = document.getElementById("client-modal");
+    const closeButton = document.getElementById("client-close");
+
+    const modalTitle = document.getElementById("client-modal-title");
+    const modalCategory = document.getElementById("client-modal-category");
+    const modalDescription = document.getElementById("client-modal-description");
+    const modalFocus = document.getElementById("client-modal-focus");
+    const modalImage = document.getElementById("client-modal-img");
+
+    const clientCards = document.querySelectorAll(".client");
+
+    let previousFocus = null;
+
+
+    /* OPEN CLIENT PROFILE */
+
+    function openClient(card) {
+
+        previousFocus = card;
+
+        modalTitle.textContent = card.dataset.name;
+        modalCategory.textContent = card.dataset.category;
+
+        modalDescription.textContent = card.dataset.description;
+        modalFocus.textContent = card.dataset.focus;
+
+        modalImage.src = card.dataset.image;
+        modalImage.alt = card.dataset.name + " business image";
+
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+
+    }
+
+
+    /* CLOSE CLIENT PROFILE */
+
+    function closeClient() {
+
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+
+    }
+
+
+    /* CLIENT CARD EVENTS */
+
+    clientCards.forEach(function (card) {
+
+        card.addEventListener("click", function (event) {
+
+            event.preventDefault();
+            openClient(card);
+
+        });
+
+    });
+
+
+    /* CLOSE BUTTON */
+
+    closeButton.addEventListener("click", closeClient);
+
+
+    /* CLOSE BY CLICKING OUTSIDE */
+
+    modal.addEventListener("click", function (event) {
+
+        if (event.target === modal) {
+            closeClient();
+        }
+
+    });
+
+
+    /* CLOSE WITH ESCAPE */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            modal.classList.contains("active")
+        ) {
+            closeClient();
+        }
+
+    });
+
+
+    /* FOOTER YEAR */
+
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
